@@ -1,12 +1,126 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TechStock | Tecnología</title><link rel="stylesheet" href="css/estilos.css"></head><body>
-<header><a class="marca" href="index.html"><span>ts</span> TechStock</a><nav><a href="#catalogo" data-categoria="Todos">Tienda</a><a href="#catalogo" data-categoria="Celulares">Celulares</a><a href="#catalogo" data-categoria="Computadores">Computadores</a><a href="#catalogo" data-categoria="Accesorios">Accesorios</a></nav><div class="acciones"><a id="administracion" href="app.html" hidden>Administración</a><button id="abrirFavoritos" class="enlace">Favoritos</button><button id="abrirCarrito" class="enlace">Carrito (<span id="contadorCarrito">0</span>)</button><button id="abrirPerfil" class="enlace" hidden>Mi cuenta</button><button id="abrirSesion" class="enlace">Mi cuenta</button><button id="cerrarSesion" class="enlace" hidden>Cerrar sesión</button></div></header>
-<main><section class="hero"><div><p class="sobrelinea">TECNOLOGÍA SIN COMPLICACIONES</p><h1>Todo lo que<br>te conecta.</h1><p>Encuentra el equipo que va contigo.</p><a class="boton claro" href="#catalogo">Explorar catálogo</a></div><img src="assets/hero.svg" alt="Ilustración de dispositivos tecnológicos"></section>
-<section id="catalogo" class="contenedor"><div class="cabecera"><div><p class="sobrelinea">NUESTRA SELECCIÓN</p><h2>Encuentra tu próximo equipo</h2></div><input id="buscar" type="search" placeholder="Buscar productos…" aria-label="Buscar productos"></div><p id="avisoCompra" role="status" class="aviso" hidden></p><div class="filtros" id="filtros"><button class="activo" data-categoria="Todos">Todos</button><button data-categoria="Celulares">Celulares</button><button data-categoria="Computadores">Computadores</button><button data-categoria="Accesorios">Accesorios</button></div><div id="productos" class="productos"></div><p id="vacio" hidden>No encontramos productos.</p></section>
-<section class="servicios contenedor"><h2>Conoce TechStock</h2><div><article><h3>Explora</h3><p>Encuentra dispositivos por categoría.</p></article><article><h3>Compara</h3><p>Consulta precios y características.</p></article><article><h3>Disponibilidad</h3><p>Revisa las unidades en inventario.</p></article></div></section></main><footer><strong>TechStock</strong><p>Proyecto académico · Catálogo tecnológico</p></footer>
-<dialog id="detalle"><button class="cerrar" aria-label="Cerrar">×</button><div id="contenidoDetalle"></div></dialog>
-<dialog id="cuenta"><button class="cerrar" aria-label="Cerrar">×</button><h2 id="tituloCuenta">Iniciar sesión</h2><form id="formCuenta"><label id="campoNombre" hidden>Nombre<input name="nombre" autocomplete="name"><small data-error="nombre"></small></label><label>Correo electrónico<input type="email" name="email" autocomplete="email" required><small data-error="email"></small></label><label>Contraseña<input type="password" name="password" autocomplete="current-password" required><small data-error="password"></small></label><button class="boton" id="enviarCuenta">Iniciar sesión</button><p id="mensajeCuenta" role="status"></p></form><button class="enlace" id="cambiarCuenta">Crear una cuenta</button></dialog>
-<template id="tarjeta"><article class="producto"><div class="foto"><img alt=""></div><div class="info"><span class="categoria"></span><h3></h3><p class="precio"></p><p class="stock"></p><div class="acciones-producto"><button class="boton comprar">Comprar ahora</button><button class="boton secundario carrito">Añadir al carrito</button><button class="enlace detalles">Ver detalles</button><button class="enlace favorito" aria-pressed="false">♡ Favorito</button></div></div></article></template><dialog id="carritoDialog" class="dialog-comercio"><button class="cerrar" aria-label="Cerrar">×</button><p class="sobrelinea">TU SELECCIÓN</p><h2>Carrito de compras</h2><div id="lineasCarrito"></div><div class="resumen-compra"><span>Total estimado</span><strong id="totalCarrito">$0</strong></div><p class="ayuda">Compra académica simulada. No se solicitarán datos bancarios.</p><button class="boton" id="finalizarCompra">Finalizar compra</button><p id="mensajeCompra" role="status"></p></dialog>
-<dialog id="favoritosDialog" class="dialog-comercio"><button class="cerrar" aria-label="Cerrar">×</button><h2>Mis favoritos</h2><div id="listaFavoritos"></div><p id="mensajeFavoritos" role="status"></p></dialog>
-<dialog id="perfilDialog"><button class="cerrar" aria-label="Cerrar">×</button><h2>Mi cuenta</h2><div id="datosPerfil"></div><h3>Mis pedidos</h3><div id="listaPedidos"></div></dialog>
-<template id="lineaCompra"><article class="linea-compra"><img alt=""><div><strong class="nombre-linea"></strong><p class="precio-linea"></p><div class="cantidad"><button class="menos" aria-label="Reducir cantidad">−</button><span></span><button class="mas" aria-label="Aumentar cantidad">+</button></div></div><button class="enlace quitar">Quitar</button></article></template>
-<script type="module" src="js/pages/inicio.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TechStock | Tecnología</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+    <header><a class="marca" href="index.html"><span>ts</span> TechStock</a>
+        <nav><a href="#catalogo" data-categoria="Todos">Tienda</a><a href="#catalogo"
+                data-categoria="Celulares">Celulares</a><a href="#catalogo"
+                data-categoria="Computadores">Computadores</a><a href="#catalogo"
+                data-categoria="Accesorios">Accesorios</a></nav>
+        <div class="acciones"><a id="administracion" href="app.html" hidden>Administración</a><button
+                id="abrirFavoritos" class="enlace">Favoritos</button><button id="abrirCarrito" class="enlace">Carrito
+                (<span id="contadorCarrito">0</span>)</button><button id="abrirPerfil" class="enlace" hidden>Mi
+                cuenta</button><button id="abrirSesion" class="enlace">Mi cuenta</button><button id="cerrarSesion"
+                class="enlace" hidden>Cerrar sesión</button></div>
+    </header>
+    <main>
+        <section class="hero">
+            <div>
+                <p class="sobrelinea">TECNOLOGÍA SIN COMPLICACIONES</p>
+                <h1>Todo lo que<br>te conecta.</h1>
+                <p>Encuentra el equipo que va contigo.</p><a class="boton claro" href="#catalogo">Explorar catálogo</a>
+            </div><img src="assets/hero.svg" alt="Ilustración de dispositivos tecnológicos">
+        </section>
+        <section id="catalogo" class="contenedor">
+            <div class="cabecera">
+                <div>
+                    <p class="sobrelinea">NUESTRA SELECCIÓN</p>
+                    <h2>Encuentra tu próximo equipo</h2>
+                </div><input id="buscar" type="search" placeholder="Buscar productos…" aria-label="Buscar productos">
+            </div>
+            <p id="avisoCompra" role="status" class="aviso" hidden></p>
+            <div class="filtros" id="filtros"><button class="activo" data-categoria="Todos">Todos</button><button
+                    data-categoria="Celulares">Celulares</button><button
+                    data-categoria="Computadores">Computadores</button><button
+                    data-categoria="Accesorios">Accesorios</button></div>
+            <div id="productos" class="productos"></div>
+            <p id="vacio" hidden>No encontramos productos.</p>
+        </section>
+        <section class="servicios contenedor">
+            <h2>Conoce TechStock</h2>
+            <div>
+                <article>
+                    <h3>Explora</h3>
+                    <p>Encuentra dispositivos por categoría.</p>
+                </article>
+                <article>
+                    <h3>Compara</h3>
+                    <p>Consulta precios y características.</p>
+                </article>
+                <article>
+                    <h3>Disponibilidad</h3>
+                    <p>Revisa las unidades en inventario.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer><strong>TechStock</strong>
+        <p>Proyecto académico · Catálogo tecnológico</p>
+    </footer>
+    <dialog id="detalle"><button class="cerrar" aria-label="Cerrar">×</button>
+        <div id="contenidoDetalle"></div>
+    </dialog>
+    <dialog id="cuenta"><button class="cerrar" aria-label="Cerrar">×</button>
+        <h2 id="tituloCuenta">Iniciar sesión</h2>
+        <form id="formCuenta"><label id="campoNombre" hidden>Nombre<input name="nombre" autocomplete="name"><small
+                    data-error="nombre"></small></label><label>Correo electrónico<input type="email" name="email"
+                    autocomplete="email" required><small data-error="email"></small></label><label>Contraseña<input
+                    type="password" name="password" autocomplete="current-password" required><small
+                    data-error="password"></small></label><button class="boton" id="enviarCuenta">Iniciar
+                sesión</button>
+            <p id="mensajeCuenta" role="status"></p>
+        </form><button class="enlace" id="cambiarCuenta">Crear una cuenta</button>
+    </dialog>
+    <template id="tarjeta">
+        <article class="producto">
+            <div class="foto"><img alt=""></div>
+            <div class="info"><span class="categoria"></span>
+                <h3></h3>
+                <p class="precio"></p>
+                <p class="stock"></p>
+                <div class="acciones-producto"><button class="boton comprar">Comprar ahora</button><button
+                        class="boton secundario carrito">Añadir al carrito</button><button class="enlace detalles">Ver
+                        detalles</button><button class="enlace favorito" aria-pressed="false">♡ Favorito</button></div>
+            </div>
+        </article>
+    </template>
+    <dialog id="carritoDialog" class="dialog-comercio"><button class="cerrar" aria-label="Cerrar">×</button>
+        <p class="sobrelinea">TU SELECCIÓN</p>
+        <h2>Carrito de compras</h2>
+        <div id="lineasCarrito"></div>
+        <div class="resumen-compra"><span>Total estimado</span><strong id="totalCarrito">$0</strong></div>
+        <p class="ayuda">Compra académica simulada. No se solicitarán datos bancarios.</p><button class="boton"
+            id="finalizarCompra">Finalizar compra</button>
+        <p id="mensajeCompra" role="status"></p>
+    </dialog>
+    <dialog id="favoritosDialog" class="dialog-comercio"><button class="cerrar" aria-label="Cerrar">×</button>
+        <h2>Mis favoritos</h2>
+        <div id="listaFavoritos"></div>
+        <p id="mensajeFavoritos" role="status"></p>
+    </dialog>
+    <dialog id="perfilDialog"><button class="cerrar" aria-label="Cerrar">×</button>
+        <h2>Mi cuenta</h2>
+        <div id="datosPerfil"></div>
+        <h3>Mis pedidos</h3>
+        <div id="listaPedidos"></div>
+    </dialog>
+    <template id="lineaCompra">
+        <article class="linea-compra"><img alt="">
+            <div><strong class="nombre-linea"></strong>
+                <p class="precio-linea"></p>
+                <div class="cantidad"><button class="menos" aria-label="Reducir cantidad">−</button><span></span><button
+                        class="mas" aria-label="Aumentar cantidad">+</button></div>
+            </div><button class="enlace quitar">Quitar</button>
+        </article>
+    </template>
+    <script type="module" src="js/pages/inicio.js"></script>
+</body>
+
+</html>
